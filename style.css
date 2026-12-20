@@ -39,9 +39,14 @@ a { color: var(--fox); }
 
 /* ---------- Шапка ---------- */
 header { padding: 56px 0 32px; }
-.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; }
-.brand svg { width: 40px; height: 40px; }
+/* Промежутки между элементами в строку — через margin, а не gap: свойство gap
+   у flex не понимают старые браузеры (Chrome до 84 версии — бывает на старых
+   телефонах и в эмуляторах), и там всё слипается. У .grid gap оставлен:
+   у grid его понимают и старые браузеры. */
+.brand { display: flex; align-items: center; font-weight: 800; font-size: 20px; }
+.brand svg { width: 40px; height: 40px; margin-right: 12px; }
 h1 {
+  font-size: 38px;                     /* запасной размер для браузеров без clamp() */
   font-size: clamp(30px, 6vw, 46px);
   line-height: 1.15;
   margin: 32px 0 16px;
@@ -49,17 +54,21 @@ h1 {
 }
 h1 .hand { font-family: "Caveat", cursive; color: var(--fox); font-size: 1.15em; }
 .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0; }
-.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.buttons { display: flex; flex-wrap: wrap; margin-top: 28px; margin-bottom: -12px; }
+.buttons .btn { margin: 0 12px 12px 0; } /* -12px снизу у блока гасит отступ у последнего ряда */
 .btn {
   display: inline-block; padding: 12px 20px; border-radius: 999px;
   font-weight: 800; text-decoration: none; border: 2px solid var(--fox);
+  /* если экран очень узкий и надпись переносится на две строки:
+     строки поплотнее и по центру, чтобы кнопка не выглядела перекошенной */
+  line-height: 1.25; text-align: center;
 }
 .btn.primary { background: var(--fox); color: #fff; }
 .btn.ghost { color: var(--fox); }
 
 /* ---------- Секции ---------- */
 section { padding: 32px 0; }
-h2 { font-size: 26px; margin: 0 0 20px; }
+h2 { font-size: 26px; margin: 0 0 20px; line-height: 1.25; } /* плотнее, если заголовок переносится */
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .card {
   background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
@@ -91,11 +100,12 @@ h2 { font-size: 26px; margin: 0 0 20px; }
 .support p { margin: 0 0 12px; }
 
 footer { padding: 40px 0 56px; color: var(--muted); font-size: 15px; }
-footer .links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 8px; }
+footer .links { display: flex; flex-wrap: wrap; margin-bottom: 8px; }
+footer .links a { margin-right: 18px; }
 
 /* ---------- Переключатель языка (RU / EN) в шапке ---------- */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.lang { display: flex; gap: 4px; font-weight: 800; font-size: 15px; }
-.lang a, .lang span { padding: 4px 10px; border-radius: 999px; text-decoration: none; }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.lang { display: flex; font-weight: 800; font-size: 15px; margin-left: 12px; }
+.lang a, .lang span { padding: 4px 10px; border-radius: 999px; text-decoration: none; margin-left: 4px; }
 .lang span { background: var(--fox-soft); color: var(--fox); } /* текущий язык */
 .lang a { color: var(--muted); }
