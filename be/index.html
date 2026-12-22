@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+  <!-- Белорусская версия сайта. Она лежит в папке be/, поэтому её адрес: foxytheone.github.io/be/
+       Правописание официальное, слова те же, что в приложениях («праграма», а не «дадатак»).
+       Стили общие с остальными версиями: файл ../style.css («..» значит «на одну папку выше») -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foxy Nest — праграмы для Android</title>
+  <meta name="description" content="Foxy Nest — маленькая майстэрня Аліны: простыя і спакойныя праграмы для Android, якія я раблю ў вольны час.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 8l16 14h16L56 8l-4 30-20 18-20-18z' fill='%23e07a3f'/%3E%3Cpath d='M20 40l12 12 12-12-12 4z' fill='%23fff4e8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" hreflang="ru" href="https://foxytheone.github.io/">
+  <link rel="alternate" hreflang="be" href="https://foxytheone.github.io/be/">
+  <link rel="alternate" hreflang="en" href="https://foxytheone.github.io/en/">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="top">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M8 8l16 14h16L56 8l-4 30-20 18-20-18z" fill="#e07a3f"/>
+          <path d="M20 40l12 12 12-12-12 4z" fill="#fff4e8"/>
+          <circle cx="24" cy="32" r="2.6" fill="#2e2a26"/>
+          <circle cx="40" cy="32" r="2.6" fill="#2e2a26"/>
+        </svg>
+        Foxy Nest
+      </div>
+      <!-- «../» ведёт на одну папку выше: на главную (русскую) страницу, «../en/» — в соседнюю папку -->
+      <nav class="lang" aria-label="Мова">
+        <a href="../" onclick="try{localStorage.setItem('lang','ru')}catch(e){}">RU</a>
+        <span>BE</span>
+        <a href="../en/" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a>
+      </nav>
+    </div>
+
+    <h1>Маленькія праграмы<br>для Android, <span class="hand">зробленыя з&nbsp;любоўю</span></h1>
+    <p class="lead">
+      Прывітанне! Я Аліна. У вольны час я раблю простыя і спакойныя праграмы:
+      без рэкламы, без лішняй рэгістрацыі і без спешкі.
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">Паглядзець праекты</a>
+      <a class="btn ghost" href="#support">Падтрымаць</a>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2>Над чым я працую</h2>
+    <div class="grid">
+
+      <article class="card">
+        <span class="tag">У распрацоўцы</span>
+        <h3>Ладна: планер</h3>
+        <p>Планер, падобны да папяровага штодзённіка. У ім ёсць дзень, тыдзень, спісы, мэты і дзённік.</p>
+        <ul>
+          <li>бясплатны і без рэгістрацыі</li>
+          <li>даныя захоўваюцца ў тэлефоне</li>
+          <li>на беларускай, рускай і англійскай мовах</li>
+        </ul>
+        <p class="foot">Хутка ў Google Play</p>
+      </article>
+
+      <article class="card">
+        <span class="tag green">У Google Play</span>
+        <h3>RadioJourney</h3>
+        <p>Падарожжа па свеце праз радыё. Націскаеш на краіну на карце і слухаеш яе радыёстанцыі.</p>
+        <p>Гэта быў мой дыпломны праект. Я яго перарабіла і давяла да рэлізу.</p>
+        <p class="foot"><a href="https://play.google.com/store/apps/details?id=io.github.foxytheone.radiojourney">Спампаваць у Google Play</a> · <a href="https://github.com/FoxyTheOne/RadioJourney">Код на GitHub</a></p>
+      </article>
+
+      <article class="card">
+        <span class="tag grey">Чарнавік</span>
+        <h3>Праграма для бацькоў</h3>
+        <p>Сумесны праект: праграма, якая дапамагае бацькам лепш разумець сваё дзіця. Ідэя і змест не мае, я раблю тэхнічную частку.</p>
+        <p class="foot">Пакуль гэта ранні чарнавік</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>Пра мяне</h2>
+    <div class="note">
+      <p>Я з Мінска. Калісьці я вучылася на Android-распрацоўшчыка, потым прайшла курсы па тэсціраванні. Цяпер праграмаванне для мяне — хобі, якое мяне радуе.</p>
+      <p>Я раблю праграмы, якімі хацела б карыстацца сама: зразумелыя, прыгожыя, з павагай да вашага часу і асабістых даных. А яшчэ кожная праграма — гэта нагода навучыцца чамусьці новаму.</p>
+      <p>Свае праграмы я раблю адна: я не студыя, а адзін чалавек з ноўтбукам. Таму справа ідзе не вельмі хутка, але я стараюся быць уважлівай да дробязей.</p>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="support">
+      <h2>Падтрымаць</h2>
+      <p>Ладна і RadioJourney бясплатныя і такімі застануцца. Калі яны былі вам карысныя або вам проста падабаецца тое, што я раблю, можна пачаставаць мяне кавай на Boosty. Так я хутчэй збяру на новы ноўтбук для распрацоўкі і буду старацца знаходзіць больш часу на абнаўленні.</p>
+      <p>А яшчэ мне вельмі дапаможа, калі вы пакінеце водгук у Google Play або раскажаце пра праграмы сябрам 🧡</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://boosty.to/foxynest/donate">Падтрымаць на Boosty</a>
+        <a class="btn ghost" href="https://boosty.to/foxynest">Навіны распрацоўкі (на рускай)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="https://play.google.com/store/apps/dev?id=5456793891038364788">Google Play</a>
+      <a href="https://boosty.to/foxynest">Boosty</a>
+      <a href="https://github.com/FoxyTheOne">GitHub</a>
+      <!-- Почта Foxy Nest — та же, что в политиках приложений (адрес видно прямо в ссылке) -->
+      <a href="mailto:foxynest.apps@gmail.com">foxynest.apps@gmail.com</a>
+    </div>
+    © 2026 Foxy Nest · Аліна Пятрова
+  </footer>
+
+</div>
+</body>
+</html>

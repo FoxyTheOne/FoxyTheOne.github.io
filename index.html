@@ -10,24 +10,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-  <!-- Все стили лежат в отдельном файле style.css: его используют обе версии сайта (RU и EN) -->
+  <!-- Все стили лежат в отдельном файле style.css: его используют все версии сайта (RU, BE и EN) -->
   <link rel="stylesheet" href="style.css">
-  <!-- Подсказка поисковикам: это один сайт на двух языках, вот адрес каждой версии -->
+  <!-- Подсказка поисковикам: это один сайт на трёх языках, вот адрес каждой версии -->
   <link rel="alternate" hreflang="ru" href="https://foxytheone.github.io/">
+  <link rel="alternate" hreflang="be" href="https://foxytheone.github.io/be/">
   <link rel="alternate" hreflang="en" href="https://foxytheone.github.io/en/">
   <script>
     // Автовыбор языка при первом заходе.
     // navigator.languages — языки, выбранные в браузере человека.
-    // Если среди них нет русского, белорусского или украинского, открываем английскую версию.
-    // Если человек сам нажал RU или EN, выбор запоминается в localStorage (памяти браузера),
+    // Идём по ним по порядку: первый знакомый язык и решает.
+    //   be — открываем белорусскую версию; ru или uk — остаёмся здесь, на русской.
+    // Если ни одного из них в списке нет, открываем английскую версию.
+    // Если человек сам нажал RU, BE или EN, выбор запоминается в localStorage (памяти браузера),
     // и больше мы его никуда не перенаправляем. try/catch нужен, потому что в некоторых
     // браузерах (например, в режиме инкогнито) доступ к localStorage запрещён.
     (function () {
       try {
         if (localStorage.getItem('lang')) return;
         var langs = navigator.languages || [navigator.language || ''];
-        var ours = langs.some(function (l) { return /^(ru|be|uk)/i.test(l); });
-        if (!ours) location.replace('en/');
+        for (var i = 0; i < langs.length; i++) {
+          if (/^be/i.test(langs[i])) { location.replace('be/'); return; }
+          if (/^(ru|uk)/i.test(langs[i])) return;
+        }
+        location.replace('en/');
       } catch (e) {}
     })();
   </script>
@@ -51,6 +57,7 @@
       <!-- Переключатель языка. onclick запоминает выбор, чтобы автовыбор больше не срабатывал -->
       <nav class="lang" aria-label="Язык">
         <span>RU</span>
+        <a href="be/" onclick="try{localStorage.setItem('lang','be')}catch(e){}">BE</a>
         <a href="en/" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a>
       </nav>
     </div>
@@ -107,7 +114,7 @@
     <div class="note">
       <p>Я из Минска. Когда-то я училась на Android-разработчика, потом прошла курсы по тестированию. Сейчас программирование для меня хобби, которое меня радует.</p>
       <p>Я делаю приложения, которыми хотела бы пользоваться сама: понятные, красивые и уважающие ваше время и личные данные. Каждое приложение для меня ещё и способ научиться чему-то новому.</p>
-      <p>Свои приложения я делаю одна: я не студия, а один человек с ноутбуком. Поэтому всё выходит не очень быстро, зато с любовью и вниманием к мелочам.</p>
+      <p>Свои приложения я делаю одна: я не студия, а один человек с ноутбуком. Поэтому дело идёт не очень быстро, но я стараюсь быть внимательной к мелочам.</p>
     </div>
   </section>
 
@@ -115,7 +122,7 @@
   <section id="support">
     <div class="support">
       <h2>Поддержать</h2>
-      <p>Ладна и RadioJourney бесплатные и такими останутся. Если они вам пригодились или просто нравится то, что я делаю, можно угостить меня кофе на Boosty. Это помогает накопить на новый ноутбук для разработки и находить время на новые обновления.</p>
+      <p>Ладна и RadioJourney бесплатные и такими останутся. Если они вам пригодились или просто нравится то, что я делаю, можно угостить меня кофе на Boosty. Так я быстрее накоплю на новый ноутбук для разработки и буду стараться находить больше времени на обновления.</p>
       <p>А ещё очень помогают отзывы в магазине приложений и рассказы друзьям 🧡</p>
       <div class="buttons">
         <a class="btn primary" href="https://boosty.to/foxynest/donate">Поддержать на Boosty</a>
